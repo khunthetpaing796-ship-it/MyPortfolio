@@ -15,10 +15,10 @@ export interface Stat { label: string; value: string }
 
 export const profile = {
   name: 'Khun Thet Paing',
-  role: 'Frontend Engineer',
+  role: 'Software Engineer',
   tagline: 'I build fast, accessible interfaces that feel like fire.',
   summary:
-    'Frontend engineer with 1+ years of experience shipping production React applications. I care about performance budgets, design systems, and the small details that make a product feel effortless.',
+    'Software engineer with 1+ years of experience shipping production React applications. I care about performance budgets, design systems, and the small details that make a product feel effortless.',
   location: 'Hmawbi, Yangon, Myanmar',
   email: 'khunthetpaing.it@gmail.com',
   phone: '+95 9 778412600',
@@ -41,7 +41,7 @@ export const stats: Stat[] = [
 
 export const skills: SkillGroup[] = [
   { title: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'HTML5', 'CSS', 'MySQL', 'PostgreSQL'] },
-  { title: 'Frameworks', items: ['React', 'Tailwind CSS', 'Bootstrap', 'Node.js', 'Next.js'] },
+  { title: 'Frameworks/Libraries', items: ['React', 'Tailwind CSS', 'Bootstrap', 'Node.js', 'Next.js'] },
   { title: 'UI / Design', items: ['Draw.io', 'Figma'] },
   { title: 'Tooling & Testing', items: ['Vitest', 'ESLint', 'GitHub Actions', 'Docker'] },
 ]
@@ -50,7 +50,7 @@ export const experience: Experience[] = [
   {
     company: 'SeinnyaungSo',
     role: 'Software Engineer',
-    period: 'Internship',
+    period: 'Work Experience',
     location: 'Remote',
     bullets: [
       'Led the rebuild of the customer dashboard in React + TypeScript, cutting time-to-interactive by 42%.',
@@ -61,7 +61,7 @@ export const experience: Experience[] = [
   },
   {
     company: 'MSH online class',
-    role: 'Frontend Developer',
+    role: 'Software Engineer',
     period: 'May 2026 - Oct 2026 (Internship)',
     location: 'Remote',
     bullets: [

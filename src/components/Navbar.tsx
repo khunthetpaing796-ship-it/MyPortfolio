@@ -43,7 +43,7 @@ export default function Navbar() {
             <Flame size={18} />
           </span>
           <span className="text-lg">
-            Flame<span className="text-gradient">.</span>
+            KTP<span className="text-gradient">.</span>
           </span>
         </Link>
 
