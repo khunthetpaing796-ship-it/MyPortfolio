@@ -53,20 +53,23 @@ export default function Resume() {
               Education
             </h3>
           </Reveal>
-          {education.map(edu => (
-            <Reveal key={edu.school}>
-              <div className="card p-6 hover:border-flame-500/30">
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                  <h4 className="font-semibold tracking-tight">{edu.degree}</h4>
-                  <span className="text-xs font-medium text-slate-500">{edu.period}</span>
+
+          <div className="space-y-5">
+            {education.map((edu, i) => (
+              <Reveal key={edu.school} delay={i * 100}>
+                <div className="card p-6 hover:border-flame-500/30">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                    <h4 className="font-semibold tracking-tight">{edu.degree}</h4>
+                    <span className="text-xs font-medium text-slate-500">{edu.period}</span>
+                  </div>
+                  <p className="mt-1 text-sm text-flame-600 dark:text-flame-400">{edu.school}</p>
+                  {edu.details && (
+                    <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">{edu.details}</p>
+                  )}
                 </div>
-                <p className="mt-1 text-sm text-flame-600 dark:text-flame-400">{edu.school}</p>
-                {edu.details && (
-                  <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">{edu.details}</p>
-                )}
-              </div>
-            </Reveal>
-          ))}
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </Section>

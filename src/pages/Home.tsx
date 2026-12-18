@@ -12,53 +12,65 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO */}
       <section className="container-page pt-16 pb-12 sm:pt-24 sm:pb-20">
         <HeroGlow />
-        <div className="max-w-3xl">
-          {profile.available && (
-            <Reveal direction="down">
-              <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+
+        <div className="grid gap-12 lg:grid-cols-[1fr_340px] lg:items-center">
+          <div className="max-w-3xl">
+            {profile.available && (
+              <Reveal direction="down">
+                <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                  </span>
+                  Available for new work
                 </span>
-                Available for new work
-              </span>
+              </Reveal>
+            )}
+
+            <Reveal delay={100}>
+              <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl">
+                Hi, I'm {profile.name}. <br />
+                <span className="text-gradient">{profile.role}</span> who ships.
+              </h1>
             </Reveal>
-          )}
 
-          <Reveal delay={100}>
-            <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl">
-              Hi, I'm {profile.name}. <br />
-              <span className="text-gradient">{profile.role}</span> who ships.
-            </h1>
-          </Reveal>
+            <Reveal delay={200}>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                {profile.tagline} {profile.summary}
+              </p>
+            </Reveal>
 
-          <Reveal delay={200}>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              {profile.tagline} {profile.summary}
-            </p>
-          </Reveal>
+            <Reveal delay={300}>
+              <div className="mt-4 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-500">
+                <MapPin size={15} className="text-flame-500" /> {profile.location}
+              </div>
+            </Reveal>
 
-          <Reveal delay={300}>
-            <div className="mt-4 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-500">
-              <MapPin size={15} className="text-flame-500" /> {profile.location}
-            </div>
-          </Reveal>
+            <Reveal delay={400}>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Button to="/projects" rightIcon={<ArrowRight size={16} />}>View my work</Button>
+                <Button href={profile.resumeUrl} variant="outline" leftIcon={<Download size={16} />}>
+                  Download CV
+                </Button>
+                <SocialLinks className="ml-1" />
+              </div>
+            </Reveal>
+          </div>
 
-          <Reveal delay={400}>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button to="/projects" rightIcon={<ArrowRight size={16} />}>View my work</Button>
-              <Button href={profile.resumeUrl} variant="outline" leftIcon={<Download size={16} />}>
-                Download CV
-              </Button>
-              <SocialLinks className="ml-1" />
+          <Reveal direction="right" delay={150}>
+            <div className="card h-fit p-4 hover:border-flame-500/30">
+              <img
+                src={profile.avatar}
+                alt={profile.name}
+                className="aspect-square w-full rounded-xl object-cover transition-transform duration-500 hover:scale-[1.02]"
+                loading="eager"
+              />
             </div>
           </Reveal>
         </div>
 
-        {/* STATS */}
         <div className="mt-16 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
           {stats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 100} direction="up">
@@ -75,7 +87,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FEATURED PROJECTS */}
       <Section
         title="Featured work"
         subtitle="A few projects I'm proud of. Head to the projects page for the full list."
@@ -96,7 +107,6 @@ export default function Home() {
         </Reveal>
       </Section>
 
-      {/* CTA */}
       <Section className="pb-8">
         <Reveal direction="scale">
           <div className="card relative overflow-hidden p-8 sm:p-12 hover:border-flame-500/40">

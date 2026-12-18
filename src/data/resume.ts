@@ -1,6 +1,15 @@
 export type SocialIcon = 'github' | 'linkedin' | 'mail'
 
+export type SkillIcon =
+  | 'typescript' | 'javascript' | 'python' | 'html' | 'css' | 'mysql' | 'postgresql'
+  | 'react' | 'tailwind' | 'bootstrap' | 'node' | 'nextjs'
+  | 'drawio' | 'figma'
+  | 'vitest' | 'eslint' | 'githubactions' | 'docker'
+
 export interface Social { label: string; url: string; icon: SocialIcon }
+export interface SkillItem { name: string; icon: SkillIcon }
+export interface SkillGroup { title: string; items: SkillItem[] }
+
 export interface Project {
   id: string; title: string; description: string; tags: string[]
   liveUrl?: string; repoUrl?: string; featured?: boolean; year: string
@@ -10,7 +19,6 @@ export interface Experience {
   bullets: string[]; tech: string[]
 }
 export interface Education { school: string; degree: string; period: string; details?: string }
-export interface SkillGroup { title: string; items: string[] }
 export interface Stat { label: string; value: string }
 
 export const profile = {
@@ -39,11 +47,52 @@ export const stats: Stat[] = [
   { label: 'Open-source PRs', value: '4+' },
 ]
 
+// export const skills: SkillGroup[] = [
+//   { title: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'HTML5', 'CSS', 'MySQL', 'PostgreSQL'] },
+//   { title: 'Frameworks/Libraries', items: ['React', 'Tailwind CSS', 'Bootstrap', 'Node.js', 'Next.js'] },
+//   { title: 'UI / Design', items: ['Draw.io', 'Figma'] },
+//   { title: 'Tooling & Testing', items: ['Vitest', 'ESLint', 'GitHub Actions', 'Docker'] },
+// ]
+
 export const skills: SkillGroup[] = [
-  { title: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'HTML5', 'CSS', 'MySQL', 'PostgreSQL'] },
-  { title: 'Frameworks/Libraries', items: ['React', 'Tailwind CSS', 'Bootstrap', 'Node.js', 'Next.js'] },
-  { title: 'UI / Design', items: ['Draw.io', 'Figma'] },
-  { title: 'Tooling & Testing', items: ['Vitest', 'ESLint', 'GitHub Actions', 'Docker'] },
+  {
+    title: 'Languages',
+    items: [
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'Python', icon: 'python' },
+      { name: 'HTML5', icon: 'html' },
+      { name: 'CSS', icon: 'css' },
+      { name: 'MySQL', icon: 'mysql' },
+      { name: 'PostgreSQL', icon: 'postgresql' },
+    ],
+  },
+  {
+    title: 'Frameworks/Libraries',
+    items: [
+      { name: 'React', icon: 'react' },
+      { name: 'Tailwind CSS', icon: 'tailwind' },
+      { name: 'Bootstrap', icon: 'bootstrap' },
+      { name: 'Node.js', icon: 'node' },
+      { name: 'Next.js', icon: 'nextjs' },
+    ],
+  },
+  {
+    title: 'UI / Design',
+    items: [
+      { name: 'Draw.io', icon: 'drawio' },
+      { name: 'Figma', icon: 'figma' },
+    ],
+  },
+  {
+    title: 'Tooling & Testing',
+    items: [
+      { name: 'Vitest', icon: 'vitest' },
+      { name: 'ESLint', icon: 'eslint' },
+      { name: 'GitHub Actions', icon: 'githubactions' },
+      { name: 'Docker', icon: 'docker' },
+    ],
+  },
 ]
 
 export const experience: Experience[] = [
@@ -62,7 +111,7 @@ export const experience: Experience[] = [
   {
     company: 'MSH online class',
     role: 'Software Engineer',
-    period: 'May 2026 - Oct 2026 (Internship)',
+    period: 'Internship',
     location: 'Remote',
     bullets: [
       'Built the onboarding flow that raised activation from 31% to 58% in one quarter.',
@@ -79,6 +128,12 @@ export const education: Education[] = [
     degree: 'Diploma in Information Technology',
     period: '2023 — 2026',
     details: 'Graduated with honors. Focus on human-computer interaction and web performance.',
+  },
+  {
+    school: 'TECHNOLOGICAL UNIVERSITY (HMAWBI)',
+    degree: '',
+    period: 'Currently studying',
+    details: 'Currently pursuing a Bachelor of Engineering in Information Technology. Focus on software development and system design.',
   },
 ]
 
