@@ -48,6 +48,7 @@ export default function Contact() {
 
   return (
     <Section
+      id='contact'
       title="Get in touch"
       subtitle="Have a project in mind or just want to say hi? My inbox is always open."
       className="pt-16"

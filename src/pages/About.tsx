@@ -9,7 +9,7 @@ import { education, experience, profile } from '../data/resume'
 export default function About() {
   return (
     <>
-      <Section title="About me" subtitle="Engineer by trade, detail-obsessed by nature." className="pt-16">
+      <Section id='about' title="About me" subtitle="Engineer by trade, detail-obsessed by nature." className="pt-16">
         <div className="grid gap-12 lg:grid-cols-[1fr_340px] lg:items-center">
           <Reveal direction="left">
             <div className="space-y-4 text-slate-600 dark:text-slate-400">

@@ -12,7 +12,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="container-page pt-16 pb-12 sm:pt-24 sm:pb-20">
+      <section id='home' className="container-page pt-16 pb-12 sm:pt-24 sm:pb-20">
         <HeroGlow />
 
         <div className="grid gap-12 lg:grid-cols-[1fr_340px] lg:items-center">
@@ -59,7 +59,7 @@ export default function Home() {
             </Reveal>
           </div>
 
-          <Reveal direction="right" delay={150}>
+          {/* <Reveal direction="right" delay={150}>
             <div className="card h-fit p-4 hover:border-flame-500/30">
               <img
                 src={profile.avatar}
@@ -68,7 +68,7 @@ export default function Home() {
                 loading="eager"
               />
             </div>
-          </Reveal>
+          </Reveal> */}
         </div>
 
         <div className="mt-16 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">

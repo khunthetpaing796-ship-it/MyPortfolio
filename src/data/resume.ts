@@ -143,7 +143,7 @@ export const projects: Project[] = [
     title: 'My Protfolio',
     description: 'An accessible, headless React component library with 40+ components, full keyboard support, and a Tailwind preset.',
     tags: ['React', 'TypeScript', 'Tailwind', 'Storybook'],
-    liveUrl: 'https://myportfolio-public-hhmqkt4bs-khun-s-projects1.vercel.app/',
+    liveUrl: 'https://myportfolio-public-three.vercel.app/',
     repoUrl: 'https://github.com/khunthetpaing796-ship-it/MyPortfolio',
     featured: true, year: '2026',
   },

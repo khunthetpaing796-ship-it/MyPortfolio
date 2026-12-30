@@ -18,6 +18,7 @@ export default function Projects() {
 
   return (
     <Section
+      id='projects'
       title="Projects"
       subtitle="Things I've designed, built, and shipped."
       className="pt-16"

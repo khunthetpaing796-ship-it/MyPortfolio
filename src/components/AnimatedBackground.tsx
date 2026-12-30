@@ -1,17 +1,15 @@
-// src/components/AnimatedBackground.tsx
+
 import { useEffect, useRef } from 'react'
 
 export default function AnimatedBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
-  // 🌟 Canvas particles (ကြယ်လေးတွေ လှုပ်ရှားနေတာ)
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    // reduced motion ကို လေးစားပါ
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     let animationId: number
@@ -42,12 +40,10 @@ export default function AnimatedBackground() {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
 
       for (const p of particles) {
-        // လှုပ်ရှားမှု
         p.x += p.vx
         p.y += p.vy
         p.pulse += 0.02
 
-        // ဘောင်ထဲ ပြန်ထည့်
         if (p.x < 0) p.x = canvas.width
         if (p.x > canvas.width) p.x = 0
         if (p.y < 0) p.y = canvas.height
@@ -91,15 +87,15 @@ export default function AnimatedBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
-      {/* ─── LAYER 1: Base gradient ───────────────────── */}
+      {/* Base gradien */}
       <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-orange-50/30 to-amber-50/40 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900" />
 
-      {/* ─── LAYER 2: Animated mesh orbs ─────────────── */}
+      {/* Animated mesh orbs */}
       <div className="bg-mesh-1 absolute -top-40 -left-32 h-[600px] w-[600px] rounded-full bg-flame-500/25 blur-[110px] dark:bg-flame-500/20" />
       <div className="bg-mesh-2 absolute top-1/3 -right-40 h-[700px] w-[700px] rounded-full bg-amber-400/20 blur-[120px] dark:bg-amber-500/15" />
       <div className="bg-mesh-3 absolute bottom-0 left-1/3 h-[500px] w-[500px] rounded-full bg-orange-500/20 blur-[100px] dark:bg-orange-600/15" />
 
-      {/* ─── LAYER 3: Subtle grid pattern ─────────────── */}
+      {/* Subtle grid pattern */}
       <div
         className="bg-grid-slide absolute inset-0 opacity-[0.07] dark:opacity-[0.12]"
         style={{
@@ -113,7 +109,7 @@ export default function AnimatedBackground() {
         }}
       />
 
-      {/* ─── LAYER 4: Sparkle dots (CSS-only) ─────────── */}
+      {/* Sparkle dots */}
       <div className="absolute inset-0">
         {[
           { top: '12%', left: '8%',  size: 4, delay: '0s'   },
@@ -141,10 +137,10 @@ export default function AnimatedBackground() {
         ))}
       </div>
 
-      {/* ─── LAYER 5: Canvas particles ────────────────── */}
+      {/* Canvas particles */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
-      {/* ─── LAYER 6: Vignette (ဘောင်လေးတောက်နေတာ) ─── */}
+      {/*  Vignette */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(15,23,42,0.08)_100%)] dark:bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.4)_100%)]" />
     </div>
   )

@@ -1,21 +1,27 @@
-import { useEffect, useState } from 'react'
-import { NavLink, Link } from 'react-router-dom'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { Menu, X, Flame } from 'lucide-react'
 import { cn } from '../lib/utils'
 import ThemeToggle from './ThemeToggle'
 
-const navItems = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/resume', label: 'Resume' },
-  { to: '/contact', label: 'Contact' },
+interface NavItem {
+  id: string
+  label: string
+}
+
+const navItems: NavItem[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'resume', label: 'Resume' },
+  { id: 'contact', label: 'Contact' },
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState('home')
 
+  // shrink / blur header on scroll
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
@@ -23,10 +29,40 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // lock body scroll when mobile drawer is open
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
   }, [open])
+
+  // highlight the section currently in view
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) setActive(entry.target.id)
+        })
+      },
+      // tune so the "active" section is roughly the one occupying the middle of the viewport
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
+    )
+
+    navItems.forEach(item => {
+      const el = document.getElementById(item.id)
+      if (el) observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
+  const handleNav = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault()
+    setOpen(false)
+    const el = document.getElementById(id)
+    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    // keep the hash in sync for shareable links
+    window.history.replaceState(null, '', `#${id}`)
+  }
 
   return (
     <header
@@ -38,36 +74,44 @@ export default function Navbar() {
       )}
     >
       <nav className="container-page flex h-16 items-center justify-between">
-        <Link to="/" className="group flex items-center gap-2 font-bold tracking-tight">
+        <a
+          href="#home"
+          onClick={e => handleNav(e, 'home')}
+          className="group flex items-center gap-2 font-bold tracking-tight"
+        >
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-flame-500 to-amber-400 text-white shadow-lg shadow-flame-500/25 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
             <Flame size={18} />
           </span>
           <span className="text-lg">
             KTP<span className="text-gradient">.</span>
           </span>
-        </Link>
+        </a>
 
         {/* desktop */}
         <div className="hidden items-center gap-1 md:flex">
-          {navItems.map(item => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                cn(
+          {navItems.map(item => {
+            const isActive = active === item.id
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={e => handleNav(e, item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={cn(
                   'relative rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200',
-                  'after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-flame-500 after:transition-transform after:duration-300',
+                  'after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-flame-500 after:transition-transform after:duration-300',
                   'hover:after:scale-x-100',
                   isActive
                     ? 'bg-flame-500/10 text-flame-600 after:scale-x-100 dark:text-flame-400'
                     : 'text-slate-600 hover:bg-slate-100/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-100',
-                )
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+                  // when NOT active, keep the underline hidden until hover
+                  !isActive && 'after:scale-x-0',
+                )}
+              >
+                {item.label}
+              </a>
+            )
+          })}
           <div className="ml-2">
             <ThemeToggle />
           </div>
@@ -96,25 +140,26 @@ export default function Navbar() {
         )}
       >
         <div className="container-page flex flex-col gap-1 py-3">
-          {navItems.map((item, i) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              onClick={() => setOpen(false)}
-              style={{ animationDelay: `${i * 40}ms` }}
-              className={({ isActive }) =>
-                cn(
+          {navItems.map((item, i) => {
+            const isActive = active === item.id
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={e => handleNav(e, item.id)}
+                style={{ animationDelay: `${i * 40}ms` }}
+                aria-current={isActive ? 'page' : undefined}
+                className={cn(
                   'animate-fade-down rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
                   isActive
                     ? 'bg-flame-500/10 text-flame-600 dark:text-flame-400'
                     : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/60',
-                )
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+                )}
+              >
+                {item.label}
+              </a>
+            )
+          })}
         </div>
       </div>
     </header>
